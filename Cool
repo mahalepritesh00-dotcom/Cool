@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Beautiful</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* FIRST PAGE */
+
+.page1{
+height:100vh;
+background: linear-gradient(to top,#ff7e5f,#feb47b);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+h1{
+font-size:60px;
+animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px white;}
+to{ text-shadow:0 0 30px pink;}
+}
+
+button{
+padding:15px 40px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4d6d;
+cursor:pointer;
+margin-top:30px;
+}
+
+button:hover{
+background:#ff4d6d;
+color:white;
+}
+
+/* FLOWERS */
+
+.flower{
+position:absolute;
+font-size:30px;
+animation: fall 6s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-100px);}
+100%{transform:translateY(110vh);}
+}
+
+
+/* SECOND PAGE */
+
+.page2{
+display:none;
+background:#fff0f5;
+padding:50px;
+}
+
+.quote{
+font-size:30px;
+color:#ff3366;
+max-width:800px;
+margin:auto;
+}
+
+.photos{
+margin-top:40px;
+}
+
+.photos img{
+width:300px;
+border-radius:20px;
+margin:15px;
+box-shadow:0 0 20px pink;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+
+<div class="page1" id="page1">
+
+<h1>Happiest Birthday Beautiful ❤️</h1>
+
+<p>You are the most special person in my life</p>
+
+<button onclick="openPage()">Click Here</button>
+
+</div>
+
+
+<!-- PAGE 2 -->
+
+<div class="page2" id="page2">
+
+<h2 class="quote">
+"Your beauty isn't just in your smile or your eyes.  
+It shines in your kindness, your heart, and the way you make the world brighter just by being in it.  
+You are truly the most beautiful soul I know."
+</h2>
+
+<div class="photos">
+
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+
+</div>
+
+</div>
+
+
+<script>
+
+function openPage(){
+document.getElementById("page1").style.display="none";
+document.getElementById("page2").style.display="block";
+}
+
+
+/* Flower animation */
+
+for(let i=0;i<20;i++){
+
+let flower=document.createElement("div");
+flower.className="flower";
+flower.innerHTML="🌸";
+flower.style.left=Math.random()*100+"%";
+flower.style.animationDuration=(3+Math.random()*5)+"s";
+
+document.body.appendChild(flower);
+
+}
+
+</script>
+
+</body>
+</html>
